@@ -1,0 +1,80 @@
+// Fire Extinguisher Management System - Database Schema
+// Developer: Mukundwa Auroreeeeee💕hhh
+// Use at https://dbdiagram.io to generate ERD
+
+Table users {
+  id uuid [primary key, default: `uuid_generate_v4()`]
+  first_name varchar [not null]
+  last_name varchar [not null]
+  email varchar [unique, not null]
+  password varchar [not null]
+  role varchar [not null, default: 'USER', note: 'ADMIN | INSPECTOR | USER']
+  phone varchar
+  avatar varchar
+  is_active boolean [default: true]
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table fire_extinguishers {
+  id uuid [primary key, default: `uuid_generate_v4()`]
+  serial_number varchar [unique, not null]
+  location varchar [not null]
+  type varchar [not null, note: 'WATER | CO2 | FOAM | DRY_CHEMICAL']
+  size varchar [not null, note: 'LB_1_5 | LB_5 | LB_9 | LB_12']
+  installation_date timestamp [not null]
+  expiry_date timestamp [not null]
+  status varchar [not null, default: 'ACTIVE', note: 'ACTIVE | EXPIRED | MAINTENANCE | DECOMMISSIONED']
+  description text
+  building varchar
+  floor varchar
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table inspections {
+  id uuid [primary key, default: `uuid_generate_v4()`]
+  extinguisher_id uuid [not null]
+  inspector_id uuid [not null]
+  scheduled_date timestamp [not null]
+  scheduled_time varchar [not null]
+  completed_date timestamp
+  status varchar [not null, default: 'PENDING', note: 'PENDING | COMPLETED | OVERDUE | CANCELLED']
+  notes text
+  result varchar
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table maintenance_logs {
+  id uuid [primary key, default: `uuid_generate_v4()`]
+  extinguisher_id uuid [not null]
+  performed_by_id uuid [not null]
+  action_taken varchar [not null]
+  maintenance_date timestamp [not null]
+  issues_identified text
+  notes text
+  recommendations text
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table notifications {
+  id uuid [primary key, default: `uuid_generate_v4()`]
+  user_id uuid [not null]
+  title varchar [not null]
+  message text [not null]
+  is_read boolean [default: false]
+  type varchar [default: 'INFO']
+  created_at timestamp [default: `now()`]
+}
+
+// Relationships
+
+Ref: inspections.extinguisher_id > fire_extinguishers.id [delete: cascade]
+Ref: inspections.inspector_id > users.id [delete: cascade]
+
+Ref: maintenance_logs.extinguisher_id > fire_extinguishers.id [delete: cascade]
+Ref: maintenance_logs.performed_by_id > users.id [delete: cascade]
+
+Ref: notifications.user_id > users.id [delete: cascade]

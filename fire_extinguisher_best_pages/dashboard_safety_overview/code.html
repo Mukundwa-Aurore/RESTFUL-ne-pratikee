@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FireCheck Pro | Safety Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "error": "#ba1a1a",
+                "primary": "#0037b0",
+                "surface-container": "#eaeef2",
+                "surface-container-high": "#e4e9ed",
+                "secondary-fixed": "#d3e4fe",
+                "primary-fixed-dim": "#b7c4ff",
+                "inverse-surface": "#2c3134",
+                "on-surface-variant": "#434655",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#dfe3e7",
+                "tertiary": "#3d445a",
+                "background": "#f6fafe",
+                "surface-dim": "#d6dade",
+                "on-secondary": "#ffffff",
+                "on-background": "#171c1f",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-fixed": "#0b1c30",
+                "tertiary-container": "#545c72",
+                "on-tertiary-fixed": "#131b2e",
+                "inverse-primary": "#b7c4ff",
+                "on-tertiary": "#ffffff",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#3f465c",
+                "on-primary-fixed-variant": "#0039b5",
+                "on-secondary-container": "#54647a",
+                "tertiary-fixed-dim": "#bec6e0",
+                "on-primary-fixed": "#001551",
+                "outline": "#747686",
+                "on-surface": "#171c1f",
+                "secondary": "#505f76",
+                "secondary-fixed-dim": "#b7c8e1",
+                "outline-variant": "#c4c5d7",
+                "surface-variant": "#dfe3e7",
+                "on-tertiary-container": "#cdd5ef",
+                "on-secondary-fixed-variant": "#38485d",
+                "inverse-on-surface": "#edf1f5",
+                "secondary-container": "#d0e1fb",
+                "on-primary-container": "#cad3ff",
+                "surface": "#f6fafe",
+                "primary-container": "#1d4ed8",
+                "tertiary-fixed": "#dae2fd",
+                "surface-bright": "#f6fafe",
+                "on-error": "#ffffff",
+                "surface-container-low": "#f0f4f8",
+                "primary-fixed": "#dce1ff",
+                "on-primary": "#ffffff",
+                "surface-tint": "#2151da"
+              },
+              "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+              },
+              "spacing": {
+                "sm": "8px",
+                "gutter": "12px",
+                "base": "4px",
+                "xs": "4px",
+                "md": "16px",
+                "container-margin": "16px",
+                "lg": "24px",
+                "xl": "32px"
+              },
+              "fontFamily": {
+                "headline-lg": ["Hanken Grotesk"],
+                "label-sm": ["Hanken Grotesk"],
+                "body-lg": ["Hanken Grotesk"],
+                "headline-md": ["Hanken Grotesk"],
+                "label-md": ["Hanken Grotesk"],
+                "headline-lg-mobile": ["Hanken Grotesk"],
+                "body-sm": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .soft-lift { shadow: 0px 4px 12px rgba(0, 0, 0, 0.05); }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex justify-between items-center px-container-margin h-16 w-full fixed top-0 z-50">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">FireCheck Pro</span>
+</div>
+<div class="flex items-center gap-lg">
+<div class="hidden md:flex items-center bg-surface-container rounded-lg px-sm py-xs gap-sm border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-64" placeholder="Search assets or reports..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="cursor-pointer active:scale-95 transition-transform p-xs hover:bg-surface-container-high rounded-full relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="cursor-pointer active:scale-95 transition-transform p-xs hover:bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer active:scale-95 transition-transform">
+<img alt="Compliance Officer Avatar" class="object-cover h-full w-full" data-alt="A professional headshot of a mature male safety compliance officer with a friendly yet serious expression. He is wearing a crisp white shirt and a navy blue blazer, set against a blurred modern office background with soft daylight. The lighting is professional and clean, fitting a corporate reliability theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASmfVjY86PaFvVi1a25vI26hoYKCfTd4-ZY9r-l2DHbAyeyf0KGNdepXEiIjqbU25e3po9Yq0KK-7ENyVAkeyw6aozOT7P9rL88kNty1xEle0sr4KexHMrTiaE4wloCh1AE3vq65qtnBlUSuN0l9WhbvYcmLjvbrEkK9FhlYfo6Bv32Fymn550dt90Nhfd3XC1aA9Oid1gRIAjRUnVUPx8bU0GT1Sf49Jn-h0pKWlYaL9Zo-9qSzSNCIJYngzUM7NzZNNNhtIHqAk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<aside class="fixed left-0 top-0 h-full py-lg px-md space-y-sm bg-surface-container-low dark:bg-on-secondary-fixed border-r border-outline-variant dark:border-outline h-screen w-64 hidden md:flex flex-col z-40 pt-20">
+<div class="mb-xl px-sm">
+<h2 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim">Dashboard</h2>
+<p class="text-body-sm text-on-surface-variant">Safety Management</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md p-md bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-fixed rounded-lg font-bold cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-lg cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-lg cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="font-label-md text-label-md">Compliance</span>
+</a>
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-tertiary-container rounded-lg cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="pt-lg border-t border-outline-variant space-y-xs">
+<a class="flex items-center gap-md p-md text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-secondary-fixed-variant rounded-lg cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-md text-error hover:bg-error-container rounded-lg cursor-pointer active:translate-x-1 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 pt-20 pb-24 md:pb-8 px-container-margin">
+<div class="max-w-[1200px] mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-background">System Overview</h1>
+<p class="text-body-lg text-on-surface-variant">Global performance and real-time asset health status.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface-container-lowest border border-outline-variant px-md py-sm rounded-lg font-label-md flex items-center gap-xs text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">file_download</span> Export Data
+                    </button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-md flex items-center gap-xs hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">add</span> New Inspection
+                    </button>
+</div>
+</div>
+<!-- Bento Grid KPIs -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-md mb-lg">
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-on-surface-variant font-label-md">Total Assets</span>
+<div class="bg-primary-container/10 p-xs rounded-lg">
+<span class="material-symbols-outlined text-primary">fire_extinguisher</span>
+</div>
+</div>
+<div class="text-[32px] font-bold text-on-surface">1,284</div>
+<div class="flex items-center gap-xs text-green-600 text-label-sm mt-xs">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +12 new this month
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-on-surface-variant font-label-md">Compliance Rate</span>
+<div class="bg-green-100 p-xs rounded-lg">
+<span class="material-symbols-outlined text-green-700">verified_user</span>
+</div>
+</div>
+<div class="text-[32px] font-bold text-on-surface">98.2%</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 mt-sm">
+<div class="bg-green-600 h-1.5 rounded-full" style="width: 98.2%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-on-surface-variant font-label-md">Upcoming</span>
+<div class="bg-secondary-container p-xs rounded-lg">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+</div>
+</div>
+<div class="text-[32px] font-bold text-on-surface">47</div>
+<p class="text-on-surface-variant text-label-sm mt-xs">Inspections due in 7 days</p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between mb-sm">
+<span class="text-on-surface-variant font-label-md">Overdue Tasks</span>
+<div class="bg-error-container p-xs rounded-lg">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+</div>
+<div class="text-[32px] font-bold text-error">03</div>
+<div class="flex items-center gap-xs text-error text-label-sm mt-xs">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> High priority action required
+                    </div>
+</div>
+</div>
+<!-- Charts and Map Area -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mb-lg">
+<!-- Safety Health Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)] h-96 flex flex-col">
+<div class="flex justify-between items-start mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md">Safety Health</h3>
+<p class="text-body-sm text-on-surface-variant">Annual compliance and incident trends</p>
+</div>
+<select class="bg-surface-container border-none rounded-lg text-label-sm focus:ring-primary py-xs pr-lg">
+<option>Last 12 Months</option>
+<option>Last 6 Months</option>
+</select>
+</div>
+<div class="flex-1 w-full relative group">
+<!-- Simulated Chart -->
+<div class="absolute inset-0 flex items-end justify-between gap-base pb-base px-base">
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 60%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 70%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 65%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 80%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 85%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 90%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 75%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 82%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 88%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 95%"></div>
+<div class="w-full bg-primary/20 rounded-t-sm hover:bg-primary transition-all duration-300" style="height: 92%"></div>
+<div class="w-full bg-primary rounded-t-sm" style="height: 98%"></div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-px bg-outline-variant"></div>
+<div class="absolute left-0 top-0 bottom-0 w-px bg-outline-variant"></div>
+</div>
+<div class="flex justify-between mt-sm text-label-sm text-on-surface-variant">
+<span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Dec</span>
+</div>
+</div>
+<!-- Compliance Map / Site Overview -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)] overflow-hidden flex flex-col h-96">
+<div class="p-md bg-surface-container-low border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md">Facility Map</h3>
+<p class="text-body-sm text-on-surface-variant">Building A - Floor 2</p>
+</div>
+<div class="flex-1 relative bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="A clean, architectural top-down 2D floor plan of a modern office building, rendered in a professional blueprint style with subtle gray and white tones. Strategic points are marked with glowing blue icons indicating safety equipment locations. The aesthetic is minimal, technical, and high-precision, suggesting a professional safety management interface." data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFrHb1B2jwqRutap3sqnhZZVxNlWTo8EJj1YeZeEwO8D8vm5uUh6cYUhH3iSBlj_OlqsVZinsqrfIuCktgY_43h1hFR1sCXoBoFkdivViy_r1z9amuwmcpip0jpw8Uocwxa8nlTFY_WnVtY7SHdQRFNwChwxwQBMz7cChBCyFBqiozY2tHQO0EI_hk04jbybSDAtg8O5QerHqRHzhj-Qy65ZInPx58CFbP36K4S1kRoykhZclW-dvV0OCvbrcFmu0WO_4CRMpx1HU"/>
+<!-- Marker Hotspots -->
+<div class="absolute top-1/4 left-1/3 w-4 h-4 bg-primary border-2 border-white rounded-full animate-pulse shadow-lg cursor-pointer"></div>
+<div class="absolute top-1/2 left-2/3 w-4 h-4 bg-primary border-2 border-white rounded-full shadow-lg cursor-pointer"></div>
+<div class="absolute bottom-1/4 left-1/4 w-4 h-4 bg-error border-2 border-white rounded-full shadow-lg cursor-pointer"></div>
+</div>
+<div class="p-md flex justify-between items-center text-label-sm">
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Compliant</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Critical</span>
+</div>
+<button class="text-primary font-bold">Zoom In</button>
+</div>
+</div>
+</div>
+<!-- Recent Activity and Critical Tasks -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<!-- Recent Inspection Activities -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex items-center justify-between mb-lg">
+<h3 class="font-headline-md text-headline-md">Recent Activity</h3>
+<button class="text-primary font-label-md hover:underline">View All</button>
+</div>
+<div class="space-y-md">
+<div class="flex items-start gap-md pb-md border-b border-outline-variant">
+<div class="bg-green-100 p-sm rounded-lg text-green-700">
+<span class="material-symbols-outlined">done_all</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface"><strong>Inspection Completed:</strong> Extinguisher #FE-1092</p>
+<p class="text-label-sm text-on-surface-variant">John Doe • 2 hours ago</p>
+</div>
+<span class="bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Pass</span>
+</div>
+<div class="flex items-start gap-md pb-md border-b border-outline-variant">
+<div class="bg-primary-container/10 p-sm rounded-lg text-primary">
+<span class="material-symbols-outlined">edit</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface"><strong>Asset Updated:</strong> Location moved to Stairwell B</p>
+<p class="text-label-sm text-on-surface-variant">Jane Smith • 5 hours ago</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="bg-error-container p-sm rounded-lg text-error">
+<span class="material-symbols-outlined">report_problem</span>
+</div>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface"><strong>Warning Issued:</strong> Pressure low on #FE-2041</p>
+<p class="text-label-sm text-on-surface-variant">Automated Alert • 1 day ago</p>
+</div>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Fail</span>
+</div>
+</div>
+</div>
+<!-- Overdue/Critical Tasks -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<h3 class="font-headline-md text-headline-md mb-lg">Critical Attention</h3>
+<div class="space-y-sm">
+<div class="p-md rounded-lg bg-error-container/20 border border-error/20 flex justify-between items-center group hover:bg-error-container/30 transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-error">warning</span>
+<div>
+<p class="font-label-md text-on-surface">Replace Chemical Seal</p>
+<p class="text-label-sm text-on-surface-variant">Warehouse Sector 4 • Overdue 3 days</p>
+</div>
+</div>
+<button class="bg-error text-on-error h-8 w-8 rounded-full flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="p-md rounded-lg bg-surface-container-high border border-outline-variant flex justify-between items-center group hover:bg-surface-container-highest transition-colors">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary">schedule</span>
+<div>
+<p class="font-label-md text-on-surface">Annual Hydrant Test</p>
+<p class="text-label-sm text-on-surface-variant">Main Entrance • Due Tomorrow</p>
+</div>
+</div>
+<button class="bg-surface-container-lowest border border-outline-variant h-8 w-8 rounded-full flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="mt-lg p-md bg-secondary-container/30 rounded-lg border border-secondary-container flex gap-md items-center">
+<span class="material-symbols-outlined text-on-secondary-fixed-variant">info</span>
+<p class="text-body-sm text-on-secondary-fixed-variant">All 47 upcoming inspections are currently assigned to active field technicians.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface dark:bg-on-secondary-fixed md:hidden shadow-lg rounded-t-xl border-t border-outline-variant">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 touch-manipulation active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm-mobile">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant touch-manipulation active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm-mobile">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant touch-manipulation active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">verified_user</span>
+<span class="font-label-sm text-label-sm-mobile">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant touch-manipulation active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-sm text-label-sm-mobile">Reports</span>
+</a>
+</nav>
+<!-- FAB (Dashboard Contextual) -->
+<button class="fixed right-lg bottom-24 md:bottom-lg bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center z-40 active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<script>
+        // Micro-interaction: Chart bar hover effect simulation
+        document.querySelectorAll('.group .w-full').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.style.filter = 'brightness(1.1)';
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.style.filter = 'none';
+            });
+        });
+
+        // Simple Fade In
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('main').style.opacity = '0';
+            document.querySelector('main').style.transition = 'opacity 0.6s ease-out';
+            requestAnimationFrame(() => {
+                document.querySelector('main').style.opacity = '1';
+            });
+        });
+    </script>
+</body></html>

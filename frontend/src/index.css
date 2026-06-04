@@ -1,0 +1,117 @@
+/* Import Hanken Grotesk — the typeface used in the reference design system */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --border-color: #c4c5d7;
+    --tooltip-bg: #ffffff;
+  }
+  .dark {
+    --border-color: #374151;
+    --tooltip-bg: #1f2937;
+  }
+  body {
+    font-family: 'Hanken Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f6fafe;
+    color: #171c1f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .dark body,
+  html.dark body {
+    background-color: #030712;
+    color: #f3f4f6;
+  }
+
+  /* Thin scrollbar for overflow containers */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { background: transparent; }
+  ::-webkit-scrollbar-thumb  { background: #c4c5d7; border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: #747686; }
+}
+
+@layer components {
+  /* Reusable card base */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl border border-border dark:border-gray-700 shadow-card transition-colors duration-300;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full px-3 py-2.5 border border-border dark:border-gray-600 rounded-lg text-sm
+           bg-white dark:bg-gray-900 dark:text-gray-100 placeholder-ink-subtle dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-primary-700 hover:bg-primary-800 active:scale-[0.98]
+           text-white font-semibold text-sm px-4 py-2.5 rounded-lg
+           transition-all duration-150 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary/ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           border border-border dark:border-gray-600
+           bg-white dark:bg-gray-800 hover:bg-surface-container dark:hover:bg-gray-700
+           active:scale-[0.98]
+           text-ink-muted dark:text-gray-300 font-semibold text-sm px-4 py-2.5 rounded-lg
+           transition-all duration-150;
+  }
+
+  /* Badge / status pill */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  .dark .text-ink { color: #f3f4f6; }
+  .dark .text-ink-muted { color: #9ca3af; }
+  .dark .text-ink-subtle { color: #6b7280; }
+  .dark .bg-surface-low { background-color: rgba(31, 41, 55, 0.6); }
+  .dark .bg-surface-container { background-color: #1f2937; }
+}
+
+/* Page-enter fade — applied to main content */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-enter 0.25s ease-out forwards; }
+
+@keyframes stat-card-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stat-card-enter { animation: stat-card-enter 0.4s ease-out forwards; opacity: 0; }
+
+@keyframes chart-card-enter {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.chart-card-enter { animation: chart-card-enter 0.35s ease-out forwards; }
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-enter { animation: modal-enter 0.2s ease-out forwards; }
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eef0f8 25%, #f6fafe 50%, #eef0f8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

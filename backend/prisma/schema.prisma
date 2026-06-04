@@ -1,0 +1,236 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  INSPECTOR
+  USER
+}
+
+enum Theme {
+  LIGHT
+  DARK
+}
+
+enum ExtinguisherType {
+  WATER
+  CO2
+  FOAM
+  DRY_CHEMICAL
+}
+
+enum ExtinguisherSize {
+  LB_1_5
+  LB_2_5
+  LB_5
+  LB_9
+  LB_12
+}
+
+enum ExtinguisherStatus {
+  ACTIVE
+  EXPIRED
+  MAINTENANCE
+  DECOMMISSIONED
+}
+
+enum InspectionStatus {
+  PENDING
+  COMPLETED
+  OVERDUE
+  CANCELLED
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DELIVERED
+}
+
+model User {
+  id              String   @id @default(uuid())
+  firstName       String   @map("first_name")
+  lastName        String   @map("last_name")
+  email           String   @unique
+  password        String
+  role            Role     @default(USER)
+  phone           String?
+  avatar          String?
+  themePreference Theme    @default(LIGHT) @map("theme_preference")
+  isActive        Boolean  @default(true) @map("is_active")
+  emailVerified   Boolean  @default(false) @map("email_verified")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  inspections         Inspection[] @relation("InspectorInspections")
+  inspectionRequests  Inspection[] @relation("InspectionRequests")
+  maintenanceLogs     MaintenanceLog[]
+  notifications       Notification[]
+  activityLogs    ActivityLog[]
+  orders          Order[]
+  cartItems       CartItem[]
+
+  @@map("users")
+}
+
+model ActivityLog {
+  id         String   @id @default(uuid())
+  userId     String?  @map("user_id")
+  action     String
+  entityType String?  @map("entity_type")
+  entityId   String?  @map("entity_id")
+  details    String?
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("activity_logs")
+}
+
+model FireExtinguisher {
+  id               String             @id @default(uuid())
+  serialNumber     String             @unique @map("serial_number")
+  productName      String?            @map("product_name")
+  location         String
+  type             ExtinguisherType
+  size             ExtinguisherSize
+  installationDate DateTime           @map("installation_date")
+  expiryDate       DateTime           @map("expiry_date")
+  status           ExtinguisherStatus @default(ACTIVE)
+  description      String?
+  building         String?
+  floor            String?
+  stockQuantity    Int                @default(0) @map("stock_quantity")
+  unitPrice        Float              @default(0) @map("unit_price")
+  isForSale        Boolean            @default(false) @map("is_for_sale")
+  lowStockThreshold Int               @default(5) @map("low_stock_threshold")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+
+  inspections     Inspection[]
+  maintenanceLogs MaintenanceLog[]
+  orderItems      OrderItem[]
+  cartItems       CartItem[]
+
+  @@map("fire_extinguishers")
+}
+
+model CartItem {
+  id             String   @id @default(uuid())
+  userId         String   @map("user_id")
+  extinguisherId String   @map("extinguisher_id")
+  quantity       Int      @default(1)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  user         User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  extinguisher FireExtinguisher @relation(fields: [extinguisherId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, extinguisherId])
+  @@map("cart_items")
+}
+
+model Order {
+  id           String      @id @default(uuid())
+  orderNumber  String      @unique @map("order_number")
+  customerId   String      @map("customer_id")
+  status       OrderStatus @default(PENDING)
+  totalAmount  Float       @default(0) @map("total_amount")
+  remarks      String?
+  adminRemarks String?     @map("admin_remarks")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  customer User        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  items    OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String @id @default(uuid())
+  orderId        String @map("order_id")
+  extinguisherId String @map("extinguisher_id")
+  quantity       Int
+  unitPrice      Float  @map("unit_price")
+
+  order        Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  extinguisher FireExtinguisher @relation(fields: [extinguisherId], references: [id], onDelete: Restrict)
+
+  @@map("order_items")
+}
+
+model Inspection {
+  id             String           @id @default(uuid())
+  extinguisherId String           @map("extinguisher_id")
+  inspectorId    String           @map("inspector_id")
+  requestedById  String?          @map("requested_by_id")
+  scheduledDate  DateTime         @map("scheduled_date")
+  scheduledTime  String           @map("scheduled_time")
+  completedDate  DateTime?        @map("completed_date")
+  status         InspectionStatus @default(PENDING)
+  notes          String?
+  result         String?
+  createdAt      DateTime         @default(now()) @map("created_at")
+  updatedAt      DateTime         @updatedAt @map("updated_at")
+
+  extinguisher FireExtinguisher @relation(fields: [extinguisherId], references: [id], onDelete: Cascade)
+  inspector    User             @relation("InspectorInspections", fields: [inspectorId], references: [id], onDelete: Cascade)
+  requestedBy  User?            @relation("InspectionRequests", fields: [requestedById], references: [id], onDelete: SetNull)
+
+  @@map("inspections")
+}
+
+model MaintenanceLog {
+  id               String   @id @default(uuid())
+  extinguisherId   String   @map("extinguisher_id")
+  performedById    String   @map("performed_by_id")
+  actionTaken      String   @map("action_taken")
+  maintenanceDate  DateTime @map("maintenance_date")
+  issuesIdentified String?  @map("issues_identified")
+  notes            String?
+  recommendations  String?
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  extinguisher FireExtinguisher @relation(fields: [extinguisherId], references: [id], onDelete: Cascade)
+  performedBy  User             @relation(fields: [performedById], references: [id], onDelete: Cascade)
+
+  @@map("maintenance_logs")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  title     String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  type      String   @default("INFO")
+  link      String?
+  metadata  Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model EmailOtp {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  purpose   String
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email, purpose])
+  @@map("email_otps")
+}

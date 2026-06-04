@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FireCheck Pro | Reports &amp; Analytics</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "primary": "#0037b0",
+                    "surface-container": "#eaeef2",
+                    "surface-container-high": "#e4e9ed",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "inverse-surface": "#2c3134",
+                    "on-surface-variant": "#434655",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dfe3e7",
+                    "tertiary": "#3d445a",
+                    "background": "#f6fafe",
+                    "surface-dim": "#d6dade",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#171c1f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-container": "#545c72",
+                    "on-tertiary-fixed": "#131b2e",
+                    "inverse-primary": "#b7c4ff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-primary-fixed-variant": "#0039b5",
+                    "on-secondary-container": "#54647a",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed": "#001551",
+                    "outline": "#747686",
+                    "on-surface": "#171c1f",
+                    "secondary": "#505f76",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "outline-variant": "#c4c5d7",
+                    "surface-variant": "#dfe3e7",
+                    "on-tertiary-container": "#cdd5ef",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "inverse-on-surface": "#edf1f5",
+                    "secondary-container": "#d0e1fb",
+                    "on-primary-container": "#cad3ff",
+                    "surface": "#f6fafe",
+                    "primary-container": "#1d4ed8",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-bright": "#f6fafe",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f0f4f8",
+                    "primary-fixed": "#dce1ff",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#2151da"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "gutter": "12px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "container-margin": "16px",
+                    "lg": "24px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-gradient {
+            background: linear-gradient(180deg, rgba(33, 81, 218, 0.1) 0%, rgba(33, 81, 218, 0) 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-container-margin h-16 w-full fixed top-0 z-50 bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-md">
+<span class="md:hidden material-symbols-outlined cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">FireCheck Pro</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-surface-container rounded-full px-md py-xs">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48" placeholder="Search reports..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined p-xs cursor-pointer hover:bg-surface-container-high transition-colors rounded-full" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-xs cursor-pointer hover:bg-surface-container-high transition-colors rounded-full" data-icon="help_outline">help_outline</span>
+<img alt="Compliance Officer Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-sm" data-alt="A professional headshot of a compliance officer in a clean, modern corporate setting. The lighting is soft and natural, emphasizing a look of reliability and expertise. The background is a blurred office environment with a professional, minimalist aesthetic using neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-J7UCkV9vyON2HTkKddxxLsbFn01GquY20rTuHxSEnq39rw3LRqt0gI51gNJn9vMgifE0qu50gLPBVzTvSV5XSN5K8JQWHyuLjA8t5Ksxt4_-pHOOPxwPcm3d72bQr4vYmhVUswpmvBHdSZ_tiR1Sdcr39UxVPHtO1iudkdfazJUwAG33MDfmctsGuzPOSE8wA2l2lHuKyomgrq9Eh_KrLaYs1fJ-ag3XuUB5ChGAbIAwzLT0Tl1ijc_2Df3E5GlbvXTfOS44GMk"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="fixed left-0 top-0 h-full py-lg px-md space-y-sm h-screen w-64 hidden md:flex flex-col bg-surface-container-low dark:bg-on-secondary-fixed border-r border-outline-variant dark:border-outline mt-16">
+<div class="flex-1 space-y-base">
+<div class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer transition-all active:translate-x-1">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer transition-all active:translate-x-1">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</div>
+<div class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer transition-all active:translate-x-1">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md text-label-md">Compliance</span>
+</div>
+<!-- Active Tab -->
+<div class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container rounded-lg font-bold cursor-pointer transition-all active:translate-x-1 shadow-sm">
+<span class="material-symbols-outlined" data-icon="assessment" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-md space-y-base mb-20">
+<div class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+<div class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg cursor-pointer transition-all">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 pb-24 md:pl-64 px-container-margin transition-all">
+<div class="max-w-[1200px] mx-auto">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Reports &amp; Analytics</h2>
+<p class="text-body-sm text-on-surface-variant mt-xs">Audit-ready documentation and safety forecasting engine.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex items-center justify-center gap-sm bg-surface-container-lowest border border-outline-variant px-md h-[48px] rounded-lg font-label-md text-primary hover:bg-surface-container transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center justify-center gap-sm bg-primary text-on-primary px-md h-[48px] rounded-lg font-label-md hover:opacity-90 transition-all active:scale-95 shadow-sm">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+                        Export All
+                    </button>
+</div>
+</header>
+<!-- Bento Grid Analytics -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg mb-xl">
+<!-- Compliance Trends (Large Card) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0px_4px_12px_rgba(0,0,0,0.05)] overflow-hidden relative group">
+<div class="flex justify-between items-center mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md">Compliance Trends</h3>
+<p class="text-body-sm text-on-surface-variant">System-wide health over the last 12 months</p>
+</div>
+<div class="flex gap-xs">
+<span class="bg-primary-fixed-dim text-on-primary-fixed px-sm py-base rounded-full text-[10px] font-bold">MONTHLY</span>
+</div>
+</div>
+<!-- Mock Chart Visualization -->
+<div class="h-48 w-full flex items-end justify-between gap-base relative pt-md">
+<div class="absolute inset-0 chart-gradient rounded-lg -z-0"></div>
+<div class="w-full h-[60%] bg-primary/20 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/40" title="Jan: 88%"></div>
+<div class="w-full h-[65%] bg-primary/20 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/40" title="Feb: 91%"></div>
+<div class="w-full h-[70%] bg-primary/30 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/50" title="Mar: 93%"></div>
+<div class="w-full h-[68%] bg-primary/20 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/40" title="Apr: 92%"></div>
+<div class="w-full h-[85%] bg-primary/40 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/60 border-t-2 border-primary" title="May: 97%"></div>
+<div class="w-full h-[82%] bg-primary/30 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/50" title="Jun: 96%"></div>
+<div class="w-full h-[88%] bg-primary/40 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/60 border-t-2 border-primary" title="Jul: 98%"></div>
+<div class="w-full h-[92%] bg-primary/60 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/80 border-t-2 border-primary" title="Aug: 99%"></div>
+<div class="w-full h-[85%] bg-primary/40 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/60 border-t-2 border-primary" title="Sep: 97%"></div>
+<div class="w-full h-[90%] bg-primary/50 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/70 border-t-2 border-primary" title="Oct: 98%"></div>
+<div class="w-full h-[95%] bg-primary/70 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/90 border-t-2 border-primary" title="Nov: 100%"></div>
+<div class="w-full h-[93%] bg-primary/60 rounded-t-sm self-end relative z-10 transition-all hover:bg-primary/80 border-t-2 border-primary" title="Dec: 99%"></div>
+</div>
+<div class="flex justify-between mt-sm px-xs">
+<span class="text-[10px] text-on-surface-variant font-bold">JAN</span>
+<span class="text-[10px] text-on-surface-variant font-bold">JUN</span>
+<span class="text-[10px] text-on-surface-variant font-bold">DEC</span>
+</div>
+</div>
+<!-- Maintenance Costs (Small Card) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0px_4px_12px_rgba(0,0,0,0.05)] flex flex-col">
+<div class="mb-lg">
+<h3 class="font-headline-md text-headline-md">Maintenance Costs</h3>
+<p class="text-body-sm text-on-surface-variant">Quarterly budget utilization</p>
+</div>
+<div class="flex-1 flex flex-col justify-center items-center">
+<div class="relative w-32 h-32 mb-md">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="stroke-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3"></path>
+<path class="stroke-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold text-primary">$12.4k</span>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase">Used</span>
+</div>
+</div>
+<div class="w-full space-y-sm">
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-primary"></span> Inspections</span>
+<span class="font-bold">$8.2k</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-xs"><span class="w-2 h-2 rounded-full bg-secondary"></span> Parts</span>
+<span class="font-bold">$4.2k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Report Generation Section -->
+<section class="mb-xl">
+<h3 class="font-headline-md text-headline-md mb-md">Quick Report Generation</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Annual Safety Audit -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md">Annual Safety Audit</h4>
+<span class="text-body-sm text-on-surface-variant">Last run: 2d ago</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 h-10 bg-primary/10 text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary/20 transition-colors">CSV</button>
+<button class="flex-1 h-10 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity">Generate PDF</button>
+</div>
+</div>
+<!-- Monthly Inspections -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md">Monthly Inspections</h4>
+<span class="text-body-sm text-on-surface-variant">324 checks completed</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 h-10 bg-primary/10 text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary/20 transition-colors">CSV</button>
+<button class="flex-1 h-10 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity">Generate PDF</button>
+</div>
+</div>
+<!-- Asset Replacement Forecast -->
+<div class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl hover:shadow-md transition-shadow group">
+<div class="flex items-center gap-md mb-md">
+<div class="w-12 h-12 rounded-lg bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md">Asset Replacement</h4>
+<span class="text-body-sm text-on-surface-variant">12 items near EOL</span>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 h-10 bg-primary/10 text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary/20 transition-colors">CSV</button>
+<button class="flex-1 h-10 bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity">Generate PDF</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Detailed Audit Table -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h3 class="font-headline-md text-headline-md">Recent Report Activity</h3>
+<span class="font-label-sm text-label-sm text-primary cursor-pointer hover:underline">View All History</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-on-surface-variant border-b border-outline-variant">
+<th class="px-lg py-md font-label-md text-label-md">Report Name</th>
+<th class="px-lg py-md font-label-md text-label-md">Generated By</th>
+<th class="px-lg py-md font-label-md text-label-md">Date</th>
+<th class="px-lg py-md font-label-md text-label-md">Status</th>
+<th class="px-lg py-md font-label-md text-label-md">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-body-sm font-bold">Q4_Safety_Audit_Final.pdf</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-sm">James Wilson</td>
+<td class="px-lg py-md text-body-sm">Oct 12, 2023</td>
+<td class="px-lg py-md">
+<span class="bg-green-100 text-green-800 px-sm py-base rounded-full text-[10px] font-bold uppercase">Pass</span>
+</td>
+<td class="px-lg py-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="download">download</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<span class="text-body-sm font-bold">Inventory_Forecast_2024.csv</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-sm">System Auto-Gen</td>
+<td class="px-lg py-md text-body-sm">Oct 10, 2023</td>
+<td class="px-lg py-md">
+<span class="bg-yellow-100 text-yellow-800 px-sm py-base rounded-full text-[10px] font-bold uppercase">Warning</span>
+</td>
+<td class="px-lg py-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="download">download</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-body-sm font-bold">Monthly_Inspection_Sept.pdf</span>
+</div>
+</td>
+<td class="px-lg py-md text-body-sm">Sarah Chen</td>
+<td class="px-lg py-md text-body-sm">Sept 30, 2023</td>
+<td class="px-lg py-md">
+<span class="bg-green-100 text-green-800 px-sm py-base rounded-full text-[10px] font-bold uppercase">Pass</span>
+</td>
+<td class="px-lg py-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors" data-icon="download">download</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface dark:bg-on-secondary-fixed md:hidden shadow-[0_-4px_12px_rgba(0,0,0,0.05)] rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-xs">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm-mobile">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-xs">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm text-label-sm-mobile">Inventory</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-xs">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm text-label-sm-mobile">Safety</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1">
+<span class="material-symbols-outlined" data-icon="assessment" style="font-variation-settings: 'FILL' 1;">assessment</span>
+<span class="font-label-sm text-label-sm-mobile">Reports</span>
+</div>
+</nav>
+<!-- FAB -->
+<button class="fixed bottom-24 right-container-margin md:bottom-xl md:right-xl w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-90 hover:scale-110 z-40">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</button>
+<script>
+        // Micro-interaction for report cards
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const originalText = btn.innerText;
+                if (btn.innerText.includes('Generate')) {
+                    btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Processing...';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        btn.innerHTML = '<span class="material-symbols-outlined" data-icon="check">check</span> Ready';
+                        btn.classList.replace('bg-primary', 'bg-green-600');
+                        setTimeout(() => {
+                            btn.innerHTML = originalText;
+                            btn.classList.replace('bg-green-600', 'bg-primary');
+                            btn.disabled = false;
+                        }, 2000);
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body></html>

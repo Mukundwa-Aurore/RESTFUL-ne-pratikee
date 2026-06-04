@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "primary": "#0037b0",
+                    "surface-container": "#eaeef2",
+                    "surface-container-high": "#e4e9ed",
+                    "secondary-fixed": "#d3e4fe",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "inverse-surface": "#2c3134",
+                    "on-surface-variant": "#434655",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#dfe3e7",
+                    "tertiary": "#3d445a",
+                    "background": "#f6fafe",
+                    "surface-dim": "#d6dade",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#171c1f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "tertiary-container": "#545c72",
+                    "on-tertiary-fixed": "#131b2e",
+                    "inverse-primary": "#b7c4ff",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-primary-fixed-variant": "#0039b5",
+                    "on-secondary-container": "#54647a",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-primary-fixed": "#001551",
+                    "outline": "#747686",
+                    "on-surface": "#171c1f",
+                    "secondary": "#505f76",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "outline-variant": "#c4c5d7",
+                    "surface-variant": "#dfe3e7",
+                    "on-tertiary-container": "#cdd5ef",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "inverse-on-surface": "#edf1f5",
+                    "secondary-container": "#d0e1fb",
+                    "on-primary-container": "#cad3ff",
+                    "surface": "#f6fafe",
+                    "primary-container": "#1d4ed8",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-bright": "#f6fafe",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f0f4f8",
+                    "primary-fixed": "#dce1ff",
+                    "on-primary": "#ffffff",
+                    "surface-tint": "#2151da"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "gutter": "12px",
+                    "base": "4px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "container-margin": "16px",
+                    "lg": "24px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Hanken Grotesk', sans-serif; background-color: #f6fafe; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopAppBar Shell -->
+<header class="bg-surface-container-lowest flex justify-between items-center px-container-margin h-16 w-full fixed top-0 z-50 border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md text-primary tracking-tight">FireCheck Pro</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container rounded-lg border-none focus:ring-2 focus:ring-primary text-body-sm" placeholder="Search safety protocols..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container overflow-hidden">
+<img alt="Compliance Officer Avatar" data-alt="A professional portrait of a senior compliance officer in a clean, modern corporate setting. He is wearing a dark navy blazer and a subtle smile, conveying confidence and reliability. The lighting is soft and professional, emphasizing a high-end corporate aesthetic with a blurred office background in cool blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM4MRoDbthjwzlsoGwLgTyYOlWupFkbRCjW4_jFnstfQorF6JbkipgKX8-JTXvYT9VNpAIzxq27WCpeuZjxx5N1ch2ExAGfawDMq3u1bc4Bo6nTvBKjGU6LjuoaENiQ5YsZHMAJhtYIeNRN04_dnbWxf5OeQfsoSSPnLEXgQeI_oHJ-n8fPok88QlYufZtjbTX1PU3nCiElsJlCK4tLILCaFYcGcuq0-z2f7mg8NA11wdAwBk1gQY1cBde-VERw4u3tTtZHHmNz3E"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<nav class="fixed left-0 top-0 h-full py-lg px-md space-y-sm h-screen w-64 hidden md:flex flex-col bg-surface-container-low border-r border-outline-variant z-40 pt-20">
+<div class="mb-xl px-sm">
+<p class="font-headline-md text-headline-md text-primary">FireCheck Pro</p>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Safety Management</p>
+</div>
+<div class="flex flex-col gap-base">
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-md p-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-all cursor-pointer active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-md">Compliance</span>
+</a>
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all cursor-pointer active:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-md">Reports</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-base">
+<a class="flex items-center gap-md p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-md p-3 text-error hover:bg-error-container rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-20 pb-24 px-container-margin md:px-xl max-w-7xl mx-auto min-h-screen">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-xl">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Compliance &amp; Scheduling</h1>
+<p class="text-body-sm text-on-surface-variant mt-xs">Manage regulatory inspections and officer assignments</p>
+</div>
+<button class="bg-primary text-on-primary px-xl py-md rounded-lg font-label-md flex items-center gap-sm hover:opacity-90 active:scale-95 transition-all shadow-md">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Schedule Inspection
+            </button>
+</div>
+<!-- Dashboard Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Calendar Section (Large Bento) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-headline-md text-headline-md">Inspection Calendar</h2>
+<div class="flex gap-xs">
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<span class="font-label-md px-md">October 2024</span>
+<button class="p-1 hover:bg-surface-container rounded transition-colors"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-px bg-outline-variant rounded-lg overflow-hidden border border-outline-variant">
+<!-- Day Headers -->
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">MON</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">TUE</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">WED</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">THU</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">FRI</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">SAT</div>
+<div class="bg-surface-container-low p-2 text-center text-[10px] font-bold text-on-surface-variant">SUN</div>
+<!-- Calendar Days Example (Iterative Simulation) -->
+<div class="bg-surface-container-lowest h-24 p-1 opacity-40">28</div>
+<div class="bg-surface-container-lowest h-24 p-1 opacity-40">29</div>
+<div class="bg-surface-container-lowest h-24 p-1 opacity-40">30</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">1</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm relative">
+                        2
+                        <div class="mt-1 p-1 bg-primary/10 border-l-2 border-primary rounded text-[10px] text-primary truncate">Sector A-12</div>
+</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">3</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">4</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">5</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">6</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm relative bg-secondary-container/20">
+                        7
+                        <div class="mt-1 p-1 bg-error/10 border-l-2 border-error rounded text-[10px] text-error truncate">OSHA Audit</div>
+</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">8</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">9</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">10</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">11</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">12</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">13</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm font-bold text-primary">14</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">15</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">16</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">17</div>
+<div class="bg-surface-container-lowest h-24 p-1 font-body-sm">18</div>
+<!-- Fill with more cells -->
+</div>
+</div>
+<!-- Regulatory Deadlines (Tall Bento) -->
+<div class="md:col-span-4 flex flex-col gap-lg">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg shadow-[0px_4px_12px_rgba(0,0,0,0.05)] h-full">
+<h2 class="font-headline-md text-headline-md mb-md">Regulatory Deadlines</h2>
+<div class="space-y-md custom-scrollbar overflow-y-auto max-h-[400px]">
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-primary">Fire Safety Act v2.4</span>
+<span class="text-[10px] font-bold uppercase bg-error text-on-error px-2 py-0.5 rounded-full">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Annual extinguisher hydrostatic pressure test due for Warehouse A.</p>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                Due in 3 days
+                            </div>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-primary">NFPA 10 Standard</span>
+<span class="text-[10px] font-bold uppercase bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full">Pending Review</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Maintenance records for Q3 awaiting supervisor signature.</p>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="event">event</span>
+                                Oct 24, 2024
+                            </div>
+</div>
+<div class="p-md bg-surface-container-low rounded-lg border border-outline-variant/30 group hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-xs">
+<span class="font-label-md text-primary">Local Ordinance 402</span>
+<span class="text-[10px] font-bold uppercase bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full" style="background-color: #2e7d32; color: white;">Completed</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Egress lighting inspection for main office lobby.</p>
+<div class="mt-sm flex items-center gap-xs text-[12px] text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+                                Verified yesterday
+                            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inspector Assignments (Wide Bento) -->
+<div class="md:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-md md:p-lg shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col md:flex-row justify-between md:items-center mb-lg gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md">Inspector Management</h2>
+<p class="text-body-sm text-on-surface-variant">Current active field personnel and their load</p>
+</div>
+<div class="flex gap-sm">
+<div class="flex -space-x-2 overflow-hidden">
+<img alt="Inspector" class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="A close-up portrait of a professional field technician wearing a grey high-visibility vest and a focused expression. The background is a brightly lit, clean industrial facility with soft-focus safety equipment. Professional lighting and high-clarity photography consistent with corporate safety branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFQ52D76gQegN7zupHSFb631DQmniy2vYxq1phrnGbqj0__FIE0sqvPMFlLWShsofPYS2SgQoYYZ4U87AsjEWSrOGlbpu_Rofbj2GlCrO0M2kuRfh2BtDbS7DTDnTHf5GfbFh_-FZC_3IXWBexHKblw1KUNShQvt43wyfKbYwuExKciJBnKsMdIYlX_r_521q8acZ6NqDrUgWbPswaqhdrXHqzPwLuSObXIYy_zOSwO7PIgE5dIMX7uNcZPaJYnLuib4yPts4DDGY"/>
+<img alt="Inspector" class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="A smiling female safety inspector in her 30s wearing a blue collared shirt and holding a digital tablet. The setting is a modern, sunlit architectural space with clean lines and glass windows. The mood is positive, reliable, and professional, using a soft-lift shadow palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmE5HSSsJIAGgnlxAGhIH3P25S9tt3VJAXwNOmh241isynef1THsB8AiCVKH3xsumV6ql1U3PJ2qbKuGB75XczfL_uL8VuV0N7TO01g82_QymyX775BRZL6_PrzFkym1tFKfv3yiGv7jYyPHVYRJEZBmPcAeOeLEakKKxZpkj3ca5hqJ78uKuOVV2QX_vwPQFW01a-K_m3sbTYUoXzkrZMXgQN1HIeFJz4v7LtAf3Q9buyL_0E60xPAgi_TvuLHvasZOHY_AqwU40"/>
+<img alt="Inspector" class="inline-block h-8 w-8 rounded-full ring-2 ring-surface-container-lowest" data-alt="A mature male fire safety expert in a professional uniform. He is standing in a brightly lit hallway with fire extinguishers visible in the background. The style is sharp, clean, and corporate, emphasizing authority and precision with a cool-toned color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw8TuJh8xRH0Oir2l-EWYleZweN6lorIftIbpEkZio0If_fDQkLHSj-F0kBrh-rfU0yfUZ5PWVriD_ZCOaSgDavABqm2h-UPYEP04W2nGY9aKru3HaDkL9n-DtqTgzbTqeX72zSwli3t2EW_a75Bv9WWlgli6eGuEiHxsxeBob-ZuvZHDvE5vHfmyo8ehllLnBKS_KAaPNnRhewMnDQwucbobk1OF6qbadpZ3sqUNhuDpoa1AhvwsXx5Yve8avPzIMvEkAriZsD70"/>
+</div>
+<button class="text-primary font-label-md hover:underline">+ Manage Team</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-[12px] text-on-surface-variant font-bold uppercase tracking-wider">
+<th class="pb-md px-sm">Inspector Name</th>
+<th class="pb-md px-sm">Zone / Area</th>
+<th class="pb-md px-sm">Today's Schedule</th>
+<th class="pb-md px-sm">Workload</th>
+<th class="pb-md px-sm">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-md px-sm">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-primary-container/20 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="font-label-md text-on-surface">James D'Amico</p>
+<p class="text-[11px] text-on-surface-variant">Senior Lead</p>
+</div>
+</div>
+</td>
+<td class="py-md px-sm">
+<span class="font-body-sm text-on-surface-variant">Sector A (Manufacturing)</span>
+</td>
+<td class="py-md px-sm">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-body-sm">6 Inspections</span>
+</div>
+</td>
+<td class="py-md px-sm">
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</td>
+<td class="py-md px-sm">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="edit_calendar">edit_calendar</button>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-md px-sm">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded bg-secondary-container/20 flex items-center justify-center text-secondary font-bold">SL</div>
+<div>
+<p class="font-label-md text-on-surface">Sarah Lopez</p>
+<p class="text-[11px] text-on-surface-variant">Field Tech</p>
+</div>
+</div>
+</td>
+<td class="py-md px-sm">
+<span class="font-body-sm text-on-surface-variant">Sector C (Logistics)</span>
+</td>
+<td class="py-md px-sm">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-body-sm">4 Inspections</span>
+</div>
+</td>
+<td class="py-md px-sm">
+<div class="w-24 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+</td>
+<td class="py-md px-sm">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="edit_calendar">edit_calendar</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-base bg-surface md:hidden border-t border-outline-variant shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-label-sm">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-label-sm">Reports</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for hover states and calendar interaction simulation
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+                setTimeout(() => el.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Simulating calendar day selection
+        const days = document.querySelectorAll('.grid.grid-cols-7 > div:not(.opacity-40):not(.bg-surface-container-low)');
+        days.forEach(day => {
+            day.addEventListener('click', () => {
+                days.forEach(d => d.classList.remove('bg-primary-fixed', 'ring-2', 'ring-primary'));
+                day.classList.add('bg-primary-fixed', 'ring-2', 'ring-primary');
+            });
+        });
+    </script>
+</body></html>
